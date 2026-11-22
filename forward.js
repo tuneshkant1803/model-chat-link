@@ -1,5 +1,5 @@
 "use strict";
-// Reads the published link (fresh on every visit), checks that Model Chat answers, then forwards.
+// Reads the published link (fresh on every visit), checks that My Chat answers, then forwards.
 (() => {
   const TUNNEL_LINK = /^https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com$/;
   const RETRY_MS = 15000;
@@ -40,9 +40,9 @@
     } catch { /* Handled below. */ }
     if (!info) return later("unavailable", "Couldn't load the current link. Checking again shortly…");
     const url = info.online === true && typeof info.url === "string" && TUNNEL_LINK.test(info.url) ? info.url : null;
-    if (!url) return later("offline", "Model Chat is offline right now. This page checks again automatically.");
-    if (!(await reachable(url))) return later("unreachable", "Model Chat isn't reachable right now. It may be restarting; this page checks again automatically.", url);
-    show("forwarding", "Opening Model Chat…", url, "If nothing happens,");
+    if (!url) return later("offline", "My Chat is offline right now. This page checks again automatically.");
+    if (!(await reachable(url))) return later("unreachable", "My Chat isn't reachable right now. It may be restarting; this page checks again automatically.", url);
+    show("forwarding", "Opening My Chat…", url, "If nothing happens,");
     location.replace(`${url}/`);
   }
   element("retry").addEventListener("click", () => {
